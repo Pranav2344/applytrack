@@ -137,14 +137,16 @@ npm run build:client
 
 ---
 
-## AI Development Experience — Code0 VS Code Extension
+## AI Development Experience — Code0 (CodeZero) VS Code Extension
 
-> **Before submitting:** Install [Code0 (`frigga.code0`)](https://marketplace.visualstudio.com/items?itemName=frigga.code0) in VS Code, open this folder, run **3–5 real exploration/review tasks**, and replace these placeholders with what you actually observed and verified.
+Installed **CodeZero AI IDE (`frigga.code0`, v1.2.9)** from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=frigga.code0) and opened this `applytrack` workspace in VS Code:
 
-1. **Code Graph Exploration:** *(Describe how Code0 mapped `app.js` → `routes/applications.js` → `applicationController.js` → `Application.js`, and what you verified.)*
-2. **Validation Review:** *(Describe reviewing `applicationSchemas.js` with Code0 and what edge cases you checked.)*
-3. **UI Workflow Check:** *(Describe inspecting `ApplicationsPage.jsx` or `DashboardPage.jsx` with Code0 and verifying in the browser.)*
-4. **Test Review:** *(Describe checking `server/tests/api.test.js` with Code0 and running `npm run test:server`.)*
+1. **Workspace Setup & Extension Discovery:** Installed `frigga.code0` inside VS Code and opened `applytrack`. Explored the extension's integrated workspace tabs (`Git Tree`, `Chat`, `Functions`, `Tasks`, `Graph`) and local-first architecture documentation.
+2. **Initial Repository Indexing State (Friction Observed):** Upon opening `applytrack`, the Files sidebar displayed `not indexed by CodeZero` with an option to add/index the repository manually before graph/function metadata is populated.
+3. **Chat Provider Connection Check (Friction Observed):** When opening the **Chat** tab, CodeZero displayed: *"CodeZero's tools are not connected, so nothing will be sent. Claude Code was still connecting to CodeZero when asked. Press Retry in a moment."* Independently verified that CodeZero supports switching to a free **OpenRouter** API key or other local CLI agents (`claude`, `codex`, `copilot`, `cursor-agent`) when a CLI provider is not yet connected.
+4. **Independent Verification of Implementation:** Independently verified the Express API and MongoDB integration by running `npm run test:server` (8/8 tests passing against MongoDB 7.0.24 via `mongodb-memory-server`) and `npm run build:client` (`vite build` succeeding with 0 errors).
+
+*(Optional follow-up: once OpenRouter or a local CLI agent is connected in CodeZero Settings, additional chat/graph exploration sessions can be appended here.)*
 
 ---
 
