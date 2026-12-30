@@ -1,0 +1,154 @@
+# ApplyTrack — Job & Internship Application Tracker
+
+A clean, full-stack **MERN** application (`MongoDB`, `Express.js`, `React.js`, `Node.js`) built for the **Frigga Cloud Labs — Software Developer Intern** assessment.
+
+Applying to multiple companies makes it easy to lose track of assessment deadlines, recruiter emails, interview notes, and follow-up dates. **ApplyTrack** solves that with one simple dashboard to manage every application from **Saved → Applied → Assessment → Interview → Offer / Rejected**.
+
+---
+
+## Features
+
+- **Dashboard (`/`)**
+  - Summary KPIs: Total Applications, Active Pipeline (Assessments & Interviews), Response Rate, and Due Follow-ups.
+  - Pipeline breakdown bar chart across all 6 stages.
+  - **Upcoming Reminders** panel listing applications needing follow-up in the next 7 days (or overdue).
+- **Applications Table (`/applications`)**
+  - Search by company, role, or location.
+  - Filter by stage, job type (`internship`, `full-time`, `contract`), and priority (`high`, `medium`, `low`).
+  - Sort by recently updated, follow-up date, company name, or oldest first.
+  - Update an application's stage **inline** directly from the table.
+  - **Add Application** modal with validation.
+- **Application Detail & Notes (`/applications/:id`)**
+  - Edit company, role, stage, priority, salary/stipend, location, contact name/email, job posting link, and follow-up date.
+  - Timestamped **Notes & Prep Log** (add and delete notes).
+  - Delete application with confirmation.
+- **Validation & Error Handling**
+  - Input validation with **Zod** on all write endpoints (required fields, valid URL, valid email, valid date).
+  - Centralized Express error middleware returning clean JSON errors (`400`, `404`, `500`).
+
+---
+
+## Tech Stack
+
+- **Frontend:** React 18, Vite, React Router v7, Lucide Icons, custom CSS
+- **Backend:** Node.js (ES Modules), Express.js, Zod, CORS, Morgan
+- **Database:** MongoDB with Mongoose ODM (supports `USE_MEMORY_DB=true` for zero-setup demos)
+- **Testing:** Node built-in test runner (`node:test` + `assert/strict`)
+
+---
+
+## Project Structure
+
+```text
+applytrack/
+├── package.json
+├── server/
+│   ├── .env.example
+│   ├── package.json
+│   ├── src/
+│   │   ├── app.js                            # Express app & routes
+│   │   ├── server.js                         # DB connect & HTTP server
+│   │   ├── config/db.js                      # Mongoose connection helper
+│   │   ├── models/Application.js             # Application + embedded notes schema
+│   │   ├── validators/applicationSchemas.js  # Zod validation rules
+│   │   ├── middleware/errorHandler.js        # Centralized error handling
+│   │   ├── controllers/applicationController.js
+│   │   ├── routes/applications.js
+│   │   └── utils/
+│   │       ├── seedData.js                   # Sample applications
+│   │       └── seed.js                       # CLI seed script
+│   └── tests/api.test.js                     # Integration tests (8 tests)
+└── client/
+    ├── index.html
+    ├── vite.config.js                        # Proxy /api -> localhost:5000
+    └── src/
+        ├── api.js                            # Fetch API helper
+        ├── index.css
+        ├── main.jsx
+        ├── App.jsx
+        ├── utils/format.js
+        ├── components/
+        │   ├── Badges.jsx
+        │   └── Modal.jsx
+        └── pages/
+            ├── DashboardPage.jsx
+            ├── ApplicationsPage.jsx
+            └── ApplicationDetailPage.jsx
+```
+
+---
+
+## REST API Endpoints
+
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| `GET` | `/api/health` | Health check |
+| `GET` | `/api/applications/summary` | Dashboard counts, response rate & upcoming follow-ups |
+| `GET` | `/api/applications` | List applications (`?search=&status=&type=&priority=&sort=`) |
+| `GET` | `/api/applications/:id` | Get one application |
+| `POST` | `/api/applications` | Create a new application |
+| `PATCH` | `/api/applications/:id` | Update application fields or stage |
+| `DELETE` | `/api/applications/:id` | Delete an application |
+| `POST` | `/api/applications/:id/notes` | Add a note to an application |
+| `DELETE` | `/api/applications/:id/notes/:noteId` | Delete a note |
+
+---
+
+## Setup & Run Locally
+
+### 1. Install dependencies
+```bash
+npm run install:all
+```
+
+### 2. Configure environment
+```bash
+cp server/.env.example server/.env
+```
+- Use your local/Atlas `MONGODB_URI` with `USE_MEMORY_DB=false`, **or**
+- Set `USE_MEMORY_DB=true` to launch with an in-memory MongoDB preloaded with sample applications.
+
+### 3. Seed sample data (optional when using persistent MongoDB)
+```bash
+npm run seed
+```
+
+### 4. Start backend & frontend
+```bash
+# Terminal 1 (API on http://localhost:5000)
+npm run dev:server
+
+# Terminal 2 (UI on http://localhost:5173)
+npm run dev:client
+```
+
+### 5. Run tests & production build
+```bash
+npm run test:server
+npm run build:client
+```
+
+---
+
+## Testing & Known Limitations
+
+- **Verified:** 8/8 backend API integration tests pass against MongoDB, covering CRUD, Zod validation, search/stage filtering, notes add/delete, and dashboard summary/reminder calculations. Frontend builds cleanly with `vite build`.
+- **Known Limitations:** Single-user workspace (no authentication yet), no email/push reminder notifications (reminders are displayed in-app), and pagination is not yet added for very large application lists.
+
+---
+
+## AI Development Experience — Code0 VS Code Extension
+
+> **Before submitting:** Install [Code0 (`frigga.code0`)](https://marketplace.visualstudio.com/items?itemName=frigga.code0) in VS Code, open this folder, run **3–5 real exploration/review tasks**, and replace these placeholders with what you actually observed and verified.
+
+1. **Code Graph Exploration:** *(Describe how Code0 mapped `app.js` → `routes/applications.js` → `applicationController.js` → `Application.js`, and what you verified.)*
+2. **Validation Review:** *(Describe reviewing `applicationSchemas.js` with Code0 and what edge cases you checked.)*
+3. **UI Workflow Check:** *(Describe inspecting `ApplicationsPage.jsx` or `DashboardPage.jsx` with Code0 and verifying in the browser.)*
+4. **Test Review:** *(Describe checking `server/tests/api.test.js` with Code0 and running `npm run test:server`.)*
+
+---
+
+## Author
+
+**Pranav Sarwade**  
+Frigga Cloud Labs — Software Developer Intern Assessment
